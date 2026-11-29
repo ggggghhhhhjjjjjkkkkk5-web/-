@@ -2,59 +2,68 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b2b"><title>عضویار | طراحی اپلیکیشن</title>
+<meta name="theme-color" content="#101b2b"><title>لینکدونی | عضویار</title>
 <style>
-:root{--bg:#f3f6f8;--ink:#172536;--muted:#758394;--green:#11b98b;--dark:#101b2b;--line:#e7edf1;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.app{max-width:480px;min-height:100dvh;margin:auto;background:var(--bg);padding-bottom:88px;box-shadow:0 0 45px #15283b0b}.header{background:var(--dark);color:white;padding:22px 20px 26px;border-radius:0 0 28px 28px}.headrow{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#1ad3a0,#078a76);display:grid;place-items:center;font-size:23px}.profile{border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:13px;padding:10px 12px}.welcome{margin-top:25px;font-size:14px;color:#b8c5d2}.welcome b{display:block;color:#fff;font-size:22px;margin-top:8px}.balance{margin-top:20px;border:1px solid #ffffff22;background:#ffffff10;border-radius:18px;padding:15px;display:flex;align-items:center;justify-content:space-between}.balance small{color:#b9c7d5}.balance strong{font-size:24px;color:#ffcf63}.balance button{border:0;border-radius:11px;background:var(--green);color:#062c25;padding:10px 14px;font-weight:bold}.content{padding:20px}.sectiontop{display:flex;align-items:center;justify-content:space-between;margin:3px 0 14px}.sectiontop h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}.quick button{border:1px solid var(--line);background:#fff;border-radius:17px;padding:15px 5px;color:var(--ink);font-weight:bold}.quick i{display:grid;place-items:center;font-style:normal;font-size:23px;margin-bottom:9px}.quick span{font-size:12px}.task{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:11px}.logo{width:48px;height:48px;border-radius:16px;background:#e8f8f3;display:grid;place-items:center;font-size:24px;flex-shrink:0}.taskinfo{flex:1;min-width:0}.taskinfo b{font-size:14px}.taskinfo small{display:block;color:var(--muted);font-size:11px;margin-top:7px}.reward{border:0;background:#e7f8f2;color:#078a69;padding:10px;border-radius:11px;font-weight:bold;white-space:nowrap;font-size:12px}.banner{background:linear-gradient(115deg,#0d806c,#12b88c);color:white;border-radius:19px;padding:17px;margin:20px 0}.banner b{font-size:15px}.banner p{font-size:12px;line-height:1.9;color:#e2fff6;margin:8px 0 0}.page{display:none}.page.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:18px;margin-bottom:13px}.card h2{font-size:18px;margin:0 0 14px}.field{width:100%;border:1px solid #dfe7ec;border-radius:13px;padding:14px;margin:7px 0;background:#fbfcfd;outline:none}.field:focus{border-color:var(--green)}.primary{width:100%;border:0;background:var(--green);color:#06392d;font-weight:bold;border-radius:13px;padding:14px;margin-top:8px}.secondary{width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:13px;margin-top:9px}.hint{font-size:12px;line-height:2;color:var(--muted)}.notice{background:#fff7e7;color:#795a17;padding:12px;border-radius:13px;font-size:11px;line-height:1.9;margin-top:13px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:transparent;color:#8492a0;font-size:20px;min-width:58px}.bottom button span{display:block;font-size:10px;margin-top:5px}.bottom button.active{color:#079a76;font-weight:bold}.pill{font-size:10px;background:#fff4d9;color:#8b6817;border-radius:20px;padding:6px 8px}.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:13px;line-height:2}
-</style>
-</head>
+:root{--bg:#f3f6f8;--ink:#172536;--muted:#758394;--green:#10b98b;--dark:#101b2b;--line:#e5ebef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:500px;min-height:100dvh;margin:auto;background:var(--bg);padding-bottom:84px}.header{background:var(--dark);color:white;padding:22px 20px 25px;border-radius:0 0 27px 27px}.headrow{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#1bd3a1,#078875);display:grid;place-items:center;font-size:23px}.tag{font-size:11px;color:#a9c2c5;border:1px solid #ffffff24;border-radius:20px;padding:7px 10px}.welcome{margin-top:22px;color:#bdcbd6;font-size:13px;line-height:2}.welcome b{display:block;color:#fff;font-size:21px}.searchwrap{margin-top:17px;display:flex;background:#fff;border-radius:14px;padding:5px;gap:5px}.searchwrap input{min-width:0;flex:1;border:0;outline:0;padding:11px;background:transparent;color:#172536}.searchwrap button{border:0;border-radius:10px;background:var(--green);padding:0 15px;color:#053b30;font-weight:bold}.content{padding:18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:5px 0 13px}.sectionhead h2{font-size:17px;margin:0}.muted{font-size:11px;color:var(--muted)}.cats{display:flex;gap:8px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.cats button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#647384;border-radius:20px;padding:9px 13px;font-size:12px}.cats button.active{background:#e1f8f0;border-color:#b9eddb;color:#087e61;font-weight:bold}.linkcard{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}.linkicon{width:48px;height:48px;flex-shrink:0;border-radius:15px;background:#e9f8f3;display:grid;place-items:center;font-size:24px}.linkinfo{min-width:0;flex:1}.linkinfo b{font-size:14px;display:block;overflow-wrap:anywhere}.linkinfo small{display:block;color:var(--muted);font-size:11px;margin-top:6px;line-height:1.7;overflow-wrap:anywhere}.openbtn{border:0;border-radius:11px;background:var(--green);color:#06392d;padding:10px 12px;font-size:12px;font-weight:bold}.empty{background:#fff;border:1px dashed #ccd7df;border-radius:16px;text-align:center;padding:28px 15px;color:var(--muted);font-size:13px;line-height:2}.page{display:none}.page.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px}.card h2{font-size:17px;margin:0 0 12px}.field{width:100%;border:1px solid #dce5eb;border-radius:12px;padding:13px;margin:6px 0;background:#fbfcfd;outline:0}.field:focus{border-color:var(--green)}.primary{width:100%;border:0;background:var(--green);color:#06392d;font-weight:bold;border-radius:12px;padding:14px;margin-top:8px}.secondary{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;margin-top:8px}.hint{font-size:11px;line-height:2;color:var(--muted)}.notice{background:#fff7e7;color:#795a17;border-radius:12px;padding:12px;font-size:11px;line-height:1.9;margin-top:12px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(500px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:transparent;color:#8492a0;font-size:20px;min-width:65px}.bottom button span{display:block;font-size:10px;margin-top:4px}.bottom button.active{color:#078d70;font-weight:bold}.danger{background:#fff0f0;color:#a22;border:0;border-radius:10px;padding:8px 10px;font-size:11px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.hidden{display:none!important}
+</style></head>
 <body><div class="app">
 <header class="header">
- <div class="headrow"><div class="brand"><div class="brandmark">✦</div>عضویار</div><button class="profile" onclick="openPage('account')">حساب من ◉</button></div>
- <div class="welcome">سلام، به عضویار خوش آمدی <b>با عضویت، سکه جمع کن!</b></div>
- <div class="balance"><div><small>موجودی کیف پول</small><div><strong>۰</strong> <small>سکه</small></div></div><button onclick="openPage('wallet')">کیف پول ←</button></div>
+ <div class="headrow"><div class="brand"><div class="mark">↗</div>لینکدونی</div><div class="tag">زیرمجموعه عضویار</div></div>
+ <div class="welcome">کانال‌ها و گروه‌های موردعلاقه‌ات را پیدا کن <b>لینک‌های روبیکا، یک‌جا و مرتب</b></div>
+ <div class="searchwrap"><input id="search" placeholder="جستجوی نام یا توضیحات..." oninput="render()"><button onclick="render()">جستجو</button></div>
 </header>
 <main class="content">
-<section id="home" class="page active">
- <div class="quick">
-  <button onclick="openPage('tasks')"><i>＋</i><span>سکه بگیر</span></button>
-  <button onclick="openPage('add')"><i>▣</i><span>ثبت کانال</span></button>
-  <button onclick="openPage('wallet')"><i>◈</i><span>کیف پول</span></button>
- </div>
- <div class="sectiontop"><h2>فرصت‌های عضویت</h2><span class="muted">نمایش نمونه</span></div>
- <div class="task"><div class="logo">📣</div><div class="taskinfo"><b>کانال اخبار فناوری</b><small>کانال عمومی · نمونه طراحی</small></div><span class="pill">+۱ سکه</span></div>
- <div class="task"><div class="logo">🎮</div><div class="taskinfo"><b>دنیای بازی</b><small>کانال عمومی · نمونه طراحی</small></div><span class="pill">+۱ سکه</span></div>
- <div class="task"><div class="logo">🌿</div><div class="taskinfo"><b>حال خوب روزانه</b><small>کانال عمومی · نمونه طراحی</small></div><span class="pill">+۱ سکه</span></div>
- <div class="banner"><b>کانال خودت را معرفی کن</b><p>با سکه‌هایی که از فعالیت‌های تأییدشده به دست می‌آوری، کانالت را در فهرست عضویار قرار بده.</p></div>
- <p class="hint">این صفحه پیش‌نمایش طراحی است؛ کانال‌ها و سکه‌ها نمونه‌اند و عضویت واقعی هنوز به اتصال مجاز روبیکا نیاز دارد.</p>
-</section>
-<section id="tasks" class="page">
- <div class="sectiontop"><h2>سکه بگیر</h2><span class="muted">هر عضویت تأییدشده: ۱ سکه</span></div>
- <div class="task"><div class="logo">📣</div><div class="taskinfo"><b>کانال اخبار فناوری</b><small>نمونه · لینک و وضعیت تأیید نشده</small></div><button class="reward" onclick="alert('این نمونه هنوز به روبیکا متصل نیست؛ سکه‌ای پرداخت نشد.')">عضویت +۱</button></div>
- <div class="task"><div class="logo">🎮</div><div class="taskinfo"><b>دنیای بازی</b><small>نمونه · لینک و وضعیت تأیید نشده</small></div><button class="reward" onclick="alert('این نمونه هنوز به روبیکا متصل نیست؛ سکه‌ای پرداخت نشد.')">عضویت +۱</button></div>
- <div class="notice">پاداش فقط پس از دریافت تأیید معتبر عضویت از روبیکا پرداخت خواهد شد. باز کردن لینک به‌تنهایی کافی نیست.</div>
+<section id="directory" class="page active">
+ <div class="sectionhead"><h2>دسته‌بندی‌ها</h2><span class="muted" id="count">۰ لینک</span></div>
+ <div class="cats" id="categories"></div>
+ <div class="sectionhead"><h2 id="listTitle">لینک‌های ثبت‌شده</h2><span class="muted">تازه‌ترین‌ها</span></div>
+ <div id="list"></div>
+ <p class="hint">با انتخاب «باز کردن»، لینک عمومی در روبیکا یا مرورگر دستگاه باز می‌شود. عضویار به حساب روبیکای شما دسترسی ندارد.</p>
 </section>
 <section id="add" class="page">
- <div class="card"><h2>ثبت کانال جدید</h2><p class="hint">اطلاعات عمومی کانالت را وارد کن تا برای بررسی ارسال شود.</p><input class="field" placeholder="نام کانال"><input class="field" placeholder="لینک عمومی روبیکا" dir="ltr"><textarea class="field" rows="3" placeholder="توضیح کوتاه درباره کانال"></textarea><button class="primary" onclick="alert('فرم نمایشی است؛ ذخیره‌سازی سرور هنوز متصل نشده است.')">ارسال برای بررسی</button></div>
- <div class="notice">برای ثبت کانال، رمز یا کد ورود روبیکا لازم نیست. فقط لینک عمومی کانال را وارد کن.</div>
+ <div class="card"><h2>ثبت لینک جدید</h2>
+ <input id="title" class="field" maxlength="70" placeholder="نام کانال یا گروه">
+ <input id="url" class="field" dir="ltr" placeholder="https://rubika.ir/your_channel">
+ <select id="category" class="field"><option value="عمومی">عمومی</option><option>آموزشی</option><option>سرگرمی</option><option>ورزشی</option><option>فناوری</option><option>اخبار</option><option>هنری</option><option>گروه‌ها</option></select>
+ <textarea id="description" class="field" rows="3" maxlength="240" placeholder="توضیح کوتاه (اختیاری)"></textarea>
+ <button class="primary" onclick="addLink()">ثبت لینک</button>
+ <p class="hint">فقط لینک عمومی را وارد کن. شماره، رمز و کد ورود روبیکا لازم نیست.</p>
+ <div class="notice">در این نسخه، لینک‌ها فقط روی همین دستگاه ذخیره می‌شوند. برای نمایش یکسان به همه کاربران باید سرور و پایگاه داده آنلاین متصل شود.</div>
+ </div>
 </section>
-<section id="wallet" class="page">
- <div class="card"><h2>کیف پول سکه</h2><div style="font-size:32px;font-weight:bold;color:#0aa47c">۰ 🪙</div><p class="hint">موجودی واقعی پس از راه‌اندازی حساب و سرور نمایش داده می‌شود.</p></div>
- <div class="card"><h2>تاریخچه تراکنش‌ها</h2><div class="empty">هنوز تراکنش تأییدشده‌ای ثبت نشده است.</div></div>
+<section id="mine" class="page">
+ <div class="sectionhead"><h2>لینک‌های من در این دستگاه</h2></div><div id="mylist"></div>
+ <div class="notice">حذف لینک از این صفحه فقط نسخه ذخیره‌شده روی همین دستگاه را پاک می‌کند.</div>
 </section>
-<section id="account" class="page">
- <div class="card"><h2>اتصال حساب روبیکا</h2><p class="hint">پس از فراهم‌شدن روش رسمی اتصال حساب، کاربر به صفحه امن احراز هویت روبیکا هدایت می‌شود و خودش فرایند را تکمیل می‌کند.</p><button class="primary" onclick="alert('اتصال حساب تا زمان دریافت API و مجوز رسمی روبیکا فعال نمی‌شود.')">اتصال حساب روبیکا</button><div class="notice">عضویار نباید رمز یا کد یک‌بارمصرف روبیکا را دریافت یا ذخیره کند.</div></div>
- <div class="card"><h2>حریم خصوصی</h2><p class="hint">اطلاعات موردنیاز به حداقل محدود می‌شود: شناسه حساب عضویار، موجودی و سوابق سکه و اطلاعات عمومی کانال‌های ثبت‌شده. هیچ رمز یا کد ورود روبیکا ذخیره نمی‌شود.</p></div>
+<section id="about" class="page">
+ <div class="card"><h2>درباره لینکدونی</h2><p class="hint">لینکدونی فهرستی برای معرفی لینک‌های عمومی کانال‌ها و گروه‌هاست. این برنامه برای ثبت و نمایش لینک‌ها نیازی به ورود به حساب روبیکا ندارد و رمز یا کد یک‌بارمصرف دریافت نمی‌کند.</p></div>
+ <div class="card"><h2>گزارش لینک</h2><input id="reportUrl" class="field" dir="ltr" placeholder="لینک موردنظر"><textarea id="reportText" class="field" rows="3" placeholder="دلیل گزارش"></textarea><button class="primary" onclick="reportLink()">ثبت گزارش روی دستگاه</button><p class="hint">گزارش فعلاً محلی است و به مدیر ارسال نمی‌شود؛ ارسال آنلاین پس از راه‌اندازی سرور فعال خواهد شد.</p></div>
 </section>
 </main>
 <nav class="bottom">
- <button class="active" data-page="home" onclick="openPage('home')">⌂<span>خانه</span></button>
- <button data-page="tasks" onclick="openPage('tasks')">♧<span>سکه بگیر</span></button>
- <button data-page="add" onclick="openPage('add')">＋<span>ثبت کانال</span></button>
- <button data-page="wallet" onclick="openPage('wallet')">◈<span>کیف پول</span></button>
- <button data-page="account" onclick="openPage('account')">◉<span>حساب</span></button>
-</nav>
-</div>
+ <button class="active" data-page="directory" onclick="page('directory')">⌕<span>لینک‌ها</span></button>
+ <button data-page="add" onclick="page('add')">＋<span>ثبت لینک</span></button>
+ <button data-page="mine" onclick="page('mine')">▤<span>لینک‌های من</span></button>
+ <button data-page="about" onclick="page('about')">ⓘ<span>راهنما</span></button>
+</nav></div>
 <script>
-function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+const KEY='ozviyar_link_directory_v1';
+const cats=['همه','عمومی','آموزشی','سرگرمی','ورزشی','فناوری','اخبار','هنری','گروه‌ها'];
+let selected='همه';
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(items){localStorage.setItem(KEY,JSON.stringify(items))}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='mine')renderMine();window.scrollTo({top:0,behavior:'smooth'})}
+function safeUrl(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)&&(/(^|\.)rubika\.ir$/i.test(u.hostname)||/rubika/i.test(u.hostname))?u.href:null}catch(e){return null}}
+function renderCats(){document.getElementById('categories').innerHTML=cats.map(c=>'<button class="'+(selected===c?'active':'')+'" onclick="choose(\''+c+'\')">'+c+'</button>').join('')}
+function choose(c){selected=c;render()}
+function card(x,owned){return '<article class="linkcard"><div class="linkicon">'+(x.category==='گروه‌ها'?'👥':'🔗')+'</div><div class="linkinfo"><b>'+esc(x.title)+'</b><small>'+esc(x.category)+' · '+esc(x.description||'لینک عمومی روبیکا')+'</small></div><button class="openbtn" onclick="openLink(\''+encodeURIComponent(x.url)+'\')">باز کردن</button>'+(owned?'<button class="danger" onclick="removeLink(\''+x.id+'\')">حذف</button>':'')+'</article>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openLink(v){const u=decodeURIComponent(v);if(safeUrl(u))window.open(u,'_blank','noopener');else alert('این لینک معتبر نیست.')}
+function render(){renderCats();const all=read();const q=(document.getElementById('search').value||'').trim().toLowerCase();const filtered=all.filter(x=>(selected==='همه'||x.category===selected)&&(!q||(x.title+' '+x.description).toLowerCase().includes(q)));document.getElementById('count').textContent=filtered.length+' لینک';document.getElementById('list').innerHTML=filtered.length?filtered.slice().reverse().map(x=>card(x,false)).join(''):'<div class="empty">هنوز لینکی ثبت نشده است.<br>اولین لینک را ثبت کن.</div>'}
+function addLink(){const title=document.getElementById('title').value.trim(),raw=document.getElementById('url').value.trim(),url=safeUrl(raw),category=document.getElementById('category').value,description=document.getElementById('description').value.trim();if(title.length<2){alert('نام کانال یا گروه را وارد کن.');return}if(!url){alert('لطفاً لینک عمومی معتبر روبیکا را وارد کن.');return}const items=read();if(items.some(x=>x.url===url)){alert('این لینک قبلاً در همین دستگاه ثبت شده است.');return}items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,url,category,description,createdAt:new Date().toISOString()});save(items);document.getElementById('title').value='';document.getElementById('url').value='';document.getElementById('description').value='';selected='همه';page('directory');render();alert('لینک روی همین دستگاه ذخیره شد.')}
+function renderMine(){const all=read();document.getElementById('mylist').innerHTML=all.length?all.slice().reverse().map(x=>card(x,true)).join(''):'<div class="empty">هنوز لینکی در این دستگاه ثبت نکرده‌ای.</div>'}
+function removeLink(id){if(!confirm('این لینک از فهرست همین دستگاه حذف شود؟'))return;save(read().filter(x=>x.id!==id));renderMine();render()}
+function reportLink(){const u=document.getElementById('reportUrl').value.trim(),t=document.getElementById('reportText').value.trim();if(!u||t.length<4){alert('لینک و دلیل گزارش را وارد کن.');return}const a=JSON.parse(localStorage.getItem('ozviyar_local_reports')||'[]');a.push({url:u,text:t,at:new Date().toISOString()});localStorage.setItem('ozviyar_local_reports',JSON.stringify(a));document.getElementById('reportUrl').value='';document.getElementById('reportText').value='';alert('گزارش روی همین دستگاه ذخیره شد؛ هنوز برای مدیر ارسال نشده است.')}
+render();
 </script></body></html>
