@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<title>متن به صدا | گفتارخوان</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--card:#121f31;--line:#293d55;--muted:#91a4bd;--blue:#168cf0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#17345a 0,#08111f 48%);color:#fff;font-family:Tahoma,Arial,sans-serif;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:auto}
+header{text-align:center;padding:22px 8px 20px}
+.logo{width:68px;height:68px;border-radius:21px;background:linear-gradient(145deg,#1e6097,#17345b);display:grid;place-items:center;margin:auto;font-size:31px;box-shadow:0 12px 35px #0005}
+h1{font-size:23px;margin:14px 0 8px}
+.muted{color:var(--muted);font-size:12px;line-height:1.9}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:18px;margin-bottom:13px;box-shadow:0 8px 24px #0002}
+.labelrow,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label{display:block;font-size:13px;margin-bottom:10px;color:#e5edf8}
+small,.hint{color:var(--muted);font-size:11px;line-height:1.9}
+textarea,select{width:100%;background:#091523;color:#fff;border:1px solid #344a64;border-radius:12px;padding:13px;font:14px Tahoma;outline:none}
+textarea{height:175px;resize:vertical;line-height:2}
+textarea:focus,select:focus{border-color:var(--blue)}
+button{border:0;border-radius:12px;padding:13px 12px;font:13px Tahoma;font-weight:bold;cursor:pointer;color:white;background:#293d56}
+button:disabled{opacity:.42;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#168cf0,#116bc1)}
+.secondary{background:#293d56}
+.danger{background:#553047}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools button{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{font-size:12px;margin:16px 0 8px}
+.row b{color:#b9dfff;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.actions .primary{grid-column:1/-1;padding:16px}
+.status{border:1px solid #29425e;background:#0b192a;border-radius:12px;text-align:center;padding:12px;margin-top:13px;color:#b9d2ec;font-size:12px;line-height:1.9;min-height:44px}
+.status.ok{color:#80e0ae;border-color:#28634c}
+.status.err{color:#ffadad;border-color:#75404a}
+.progress{height:5px;background:#26384d;border-radius:10px;overflow:hidden;margin-top:10px}
+#bar{height:100%;width:0;background:#168cf0;transition:width .2s}
+.notice{font-size:11px;line-height:2;color:#a9bdd4;margin:10px 2px 0}
+footer{text-align:center;color:#71869f;font-size:10px;padding:8px}
+@media(max-width:360px){.grid2{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">🎙️</div>
+<h1>متن به صدا</h1>
+<div class="muted">متن را وارد کن و با موتور گفتار دستگاهت بشنو</div>
+</header>
+
+<section class="card">
+<div class="labelrow"><label for="txt">متن موردنظر</label><small id="count">۰ کاراکتر</small></div>
+<textarea id="txt" maxlength="12000" placeholder="متن خود را اینجا بنویسید...">سلام! به برنامه متن به صدا خوش آمدید. متن خود را وارد کنید و دکمه پخش گفتار را بزنید.</textarea>
+<div class="tools">
+<button class="secondary" id="sample">متن نمونه</button>
+<button class="secondary" id="clear">پاک کردن</button>
+<button class="secondary" id="save">ذخیره متن</button>
+</div>
+</section>
+
+<section class="card">
+<label for="voice">انتخاب گوینده / صدای نصب‌شده</label>
+<select id="voice"><option value="">در حال دریافت صداها...</option></select>
+<div class="tools"><button class="secondary" id="refresh">🔄 تازه‌سازی فهرست صداها</button><button class="secondary" id="test">▶ آزمایش صدا</button></div>
+<div class="row"><span>سرعت گفتار</span><b id="speedVal">۱٫۰</b></div>
+<input id="speed" type="range" min=".5" max="2" step=".1" value="1">
+<div class="row"><span>زیر و بمی صدا</span><b id="pitchVal">۱٫۰</b></div>
+<input id="pitch" type="range" min=".5" max="2" step=".1" value="1">
+<div class="row"><span>بلندی صدا</span><b id="volumeVal">۱۰۰٪</b></div>
+<input id="volume" type="range" min="0" max="1" step=".05" value="1">
+<div class="actions">
+<button class="primary" id="play">▶ پخش گفتار</button>
+<button id="pause">⏸ مکث</button>
+<button id="resume">ادامه ▶</button>
+<button class="danger" id="stop">■ پایان</button>
+<button class="primary" id="downloadAudio" style="grid-column:1/-1">⬇ ساخت و دانلود فایل صوتی آفلاین (WAV)</button>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="status" class="status">در حال آماده‌سازی موتور گفتار...</div>
+<p class="notice">در نسخه اندروید، دکمه ساخت فایل صوتی از موتور گفتار خود گوشی استفاده می‌کند و اینترنت لازم ندارد. برای کارکرد فارسی باید صدای فارسی آفلاین در تنظیمات گفتار اندروید نصب باشد.</p>
+</section>
+<footer>گفتارخوان · پردازش گفتار با موتور دستگاه</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+const supported=!!(synth&&window.SpeechSynthesisUtterance);
+let voices=[],chunks=[],chunkIndex=0,active=false,paused=false,runId=0;
+const fa=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:1});
+function status(msg,type=''){ $('status').textContent=msg;$('status').className='status '+type; }
+window.nativeTTSResult=(message,success)=>status(message,success?'ok':'');
+function count(){ $('count').textContent=fa($('txt').value.length)+' کاراکتر'; }
+function updateRanges(){
+ $('speedVal').textContent=fa($('speed').value);
+ $('pitchVal').textContent=fa($('pitch').value);
+ $('volumeVal').textContent=fa(Math.round($('volume').value*100))+'٪';
+}
+function loadVoices(){
+ if(!supported){$('voice').innerHTML='<option>این مرورگر موتور گفتار ندارد</option>';status('مرورگر یا محیط اجرای برنامه از گفتار پشتیبانی نمی‌کند.','err');return;}
+ voices=synth.getVoices()||[];
+ const sel=$('voice'),old=sel.value;
+ sel.innerHTML='';
+ if(!voices.length){
+  sel.innerHTML='<option value="">هنوز صدایی در دسترس نیست</option>';
+  status('فهرست صدا خالی است؛ چند لحظه بعد دوباره تازه‌سازی کنید.','');
+  return;
+ }
+ voices.forEach((v,i)=>{
+  const o=document.createElement('option');o.value=String(i);
+  o.textContent=v.name+' — '+v.lang+(v.default?' · پیش‌فرض':'');
+  sel.appendChild(o);
+ });
+ const faIndex=voices.findIndex(v=>/^fa([_-]|$)/i.test(v.lang));
+ if(old!==''&&voices[Number(old)])sel.value=old;
+ else if(faIndex>=0)sel.value=String(faIndex);
+ else {const d=voices.findIndex(v=>v.default);sel.value=String(d>=0?d:0);}
+ const chosen=voices[Number(sel.value)];
+ status('موتور گفتار آماده است · '+voices.length+' صدا پیدا شد'+(faIndex<0?' · صدای فارسی در فهرست نیست':''),faIndex>=0?'ok':'');
+}
+function splitText(text,max=190){
+ const words=text.match(/[^\s]+\s*/g)||[];
+ const out=[];let part='';
+ for(const word of words){
+  if((part+word).length>max&&part){out.push(part.trim());part='';}
+  if(word.length>max){
+   if(part){out.push(part.trim());part='';}
+   for(let i=0;i<word.length;i+=max)out.push(word.slice(i,i+max));
+  }else part+=word;
+ }
+ if(part.trim())out.push(part.trim());
+ return out;
+}
+function selectedVoice(){const i=Number($('voice').value);return voices[i]||null;}
+function setProgress(){ $('bar').style.width=(chunks.length?Math.min(100,chunkIndex/chunks.length*100):0)+'%';}
+function speakChunk(id){
+ if(id!==runId||!active||paused)return;
+ if(chunkIndex>=chunks.length){
+  active=false;paused=false;setProgress();status('گفتار تمام شد.','ok');return;
+ }
+ const u=new SpeechSynthesisUtterance(chunks[chunkIndex]);
+ const v=selectedVoice();
+ if(v){u.voice=v;u.lang=v.lang;}else u.lang='fa-IR';
+ u.rate=Number($('speed').value);u.pitch=Number($('pitch').value);u.volume=Number($('volume').value);
+ u.onstart=()=>{if(id===runId)status('در حال خواندن بخش '+fa(chunkIndex+1)+' از '+fa(chunks.length)+' ...');};
+ u.onend=()=>{if(id!==runId)return;chunkIndex++;setProgress();speakChunk(id);};
+ u.onerror=e=>{
+  if(id!==runId)return;
+  if(e.error==='canceled'||e.error==='interrupted')return;
+  active=false;status('خطا در موتور گفتار: '+e.error,'err');
+ };
+ synth.speak(u);
+}
+function play(){
+ if(!supported){status('موتور گفتار در این مرورگر پشتیبانی نمی‌شود.','err');return;}
+ const text=$('txt').value.trim();
+ if(!text){status('ابتدا متن وارد کنید.','err');$('txt').focus();return;}
+ synth.cancel();runId++;const id=runId;
+ chunks=splitText(text);chunkIndex=0;active=true;paused=false;setProgress();
+ speakChunk(id);
+}
+function stop(){
+ if(supported)synth.cancel();
+ runId++;active=false;paused=false;chunks=[];chunkIndex=0;setProgress();status('پخش پایان یافت.');
+}
+$('txt').addEventListener('input',count);
+$('sample').onclick=()=>{$('txt').value='سلام. این یک نمونه آزمایش تبدیل متن به گفتار است. می‌توانید صدای گوینده، سرعت، زیر و بمی و بلندی صدا را تغییر دهید.';count();};
+$('clear').onclick=()=>{$('txt').value='';count();stop();$('txt').focus();};
+$('save').onclick=()=>{try{localStorage.setItem('tts_saved_text',$('txt').value);status('متن روی همین دستگاه ذخیره شد.','ok');}catch(e){status('ذخیره‌سازی در این مرورگر در دسترس نیست.','err');}};
+try{const saved=localStorage.getItem('tts_saved_text');if(saved)$('txt').value=saved;}catch(e){}
+$('play').onclick=play;
+$('downloadAudio').onclick=()=>{
+ const text=$('txt').value.trim();
+ if(!text){status('ابتدا متن وارد کنید.','err');return;}
+ if(typeof AndroidTTS==='undefined'||!AndroidTTS.generate){status('ساخت فایل آفلاین فقط در نسخه اندرویدی برنامه فعال است.','err');return;}
+ try{stop();AndroidTTS.generate(text,Number($('speed').value),Number($('pitch').value));}
+ catch(e){status('ارتباط با موتور آفلاین برقرار نشد.','err');}
+};
+$('pause').onclick=()=>{if(!supported||!active||paused)return;synth.pause();paused=true;status('پخش مکث شد.');};
+$('resume').onclick=()=>{if(!supported||!active||!paused)return;synth.resume();paused=false;status('ادامه پخش...');};
+$('stop').onclick=stop;
+$('refresh').onclick=loadVoices;
+$('test').onclick=()=>{const old=$('txt').value;$('txt').value='سلام، صدای انتخاب‌شده در حال آزمایش است.';play();$('txt').value=old;count();};
+['speed','pitch','volume'].forEach(id=>$(id).addEventListener('input',updateRanges));
+if(supported){synth.onvoiceschanged=loadVoices;loadVoices();setTimeout(loadVoices,700);setTimeout(loadVoices,1800);}
+else status('این مرورگر از قابلیت تبدیل متن به گفتار پشتیبانی نمی‌کند.','err');
+count();updateRanges();
+window.addEventListener('beforeunload',()=>{if(supported)synth.cancel();});
+})();
+</script>
+</body>
+</html>
